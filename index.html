@@ -39,96 +39,40 @@
             });
         }
     </script>
+    <link rel="stylesheet" href="neumorphism.css">
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-        }
-
-        #background-video {
-            position: fixed;
-            right: 0;
-            bottom: 0;
-            min-width: 100%;
-            min-height: 100%;
-            object-fit: cover;
-            z-index: -2;
-        }
-
-        body::after {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(15, 23, 42, 0.6);
-            background-blend-mode: multiply;
-            z-index: -1;
-        }
-
-        .content {
-            position: relative;
-            z-index: 1;
-            color: rgb(255, 255, 255);
-            text-align: center;
-            padding-top: 20vh;
-        }
-
-        /* Chatbot Styles */
+        /* Chatbot — neumorphic */
         #chatbot-container {
             position: fixed;
-            bottom: 20px;
-            right: 20px;
+            bottom: 24px;
+            right: 24px;
             z-index: 1000;
             font-family: 'Inter', sans-serif;
         }
 
-        #terms-button {
-            background: linear-gradient(135deg, #34d399 0%, #06b6d4 100%);
-            color: white;
-            padding: 12px 24px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            box-shadow: 0 4px 20px rgba(52, 211, 153, 0.4);
-            transition: all 0.3s ease;
-            font-family: 'Inter', sans-serif;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 1rem;
-        }
-
-        #terms-button:hover {
-            transform: scale(1.05);
-            box-shadow: 0 6px 30px rgba(52, 211, 153, 0.6);
-        }
-
-        #terms-button svg {
-            width: 20px;
-            height: 20px;
-        }
-
         #chat-button {
-            width: 60px;
-            height: 60px;
+            width: 64px;
+            height: 64px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #34d399 0%, #06b6d4 100%);
+            background: var(--neu-gradient);
             border: none;
             cursor: pointer;
-            box-shadow: 0 4px 20px rgba(52, 211, 153, 0.4);
+            box-shadow: 8px 8px 16px var(--neu-dark), -8px -8px 16px var(--neu-light);
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
         }
 
         #chat-button:hover {
-            transform: scale(1.1);
-            box-shadow: 0 6px 30px rgba(52, 211, 153, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 10px 10px 20px var(--neu-dark), -10px -10px 20px var(--neu-light);
+        }
+
+        #chat-button:active,
+        #chat-button.active {
+            box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.2), inset -4px -4px 8px rgba(255, 255, 255, 0.15);
+            transform: none;
         }
 
         #chat-button svg {
@@ -142,65 +86,62 @@
             transform: rotate(90deg);
         }
 
-        #chat-button::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
-        }
-
-        #chat-button:active::before {
-            width: 100%;
-            height: 100%;
-        }
-
         #chat-window {
             position: absolute;
-            bottom: 80px;
+            bottom: 88px;
             right: 0;
             width: 380px;
+            max-width: calc(100vw - 48px);
             height: 550px;
-            background: rgba(30, 41, 59, 0.98);
-            backdrop-filter: blur(20px);
-            border-radius: 20px;
-            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(52, 211, 153, 0.2);
+            max-height: calc(100vh - 140px);
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 28px;
+            box-shadow: var(--neu-raised-lg);
             display: none;
             flex-direction: column;
             overflow: hidden;
-            transform: scale(0.9) translateY(20px);
-            opacity: 0;
-            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
         }
 
         #chat-window.active {
             display: flex;
-            transform: scale(1) translateY(0);
-            opacity: 1;
+            animation: chatOpen 0.3s ease;
+        }
+
+        @keyframes chatOpen {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
         }
 
         #chat-header {
-            background: linear-gradient(135deg, #34d399 0%, #06b6d4 100%);
-            padding: 20px;
-            color: white;
+            margin: 14px 14px 4px;
+            padding: 14px 16px;
+            border-radius: 20px;
+            background: var(--neu-bg);
+            box-shadow: var(--neu-raised-sm);
+            color: var(--neu-heading);
             display: flex;
             align-items: center;
             gap: 12px;
         }
 
         #chat-header-icon {
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.2);
+            width: 42px;
+            height: 42px;
+            background: var(--neu-gradient);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
+            box-shadow: var(--neu-raised-sm);
         }
 
         #chat-header-text {
@@ -209,47 +150,51 @@
 
         #chat-header-text h3 {
             margin: 0;
-            font-size: 18px;
-            font-weight: 600;
+            font-size: 17px;
+            font-weight: 700;
         }
 
         #chat-header-text p {
             margin: 0;
             font-size: 12px;
-            opacity: 0.9;
+            color: var(--neu-muted);
         }
 
         #home-button {
-            width: 36px;
-            height: 36px;
-            background: rgba(255, 255, 255, 0.2);
+            width: 38px;
+            height: 38px;
+            background: var(--neu-bg);
             border: none;
             border-radius: 50%;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.3s ease;
+            box-shadow: var(--neu-raised-sm);
+            color: var(--neu-muted);
+            transition: box-shadow 0.2s ease, color 0.2s ease;
         }
 
         #home-button:hover {
-            background: rgba(255, 255, 255, 0.3);
-            transform: scale(1.1);
+            color: var(--neu-accent-text);
+        }
+
+        #home-button:active {
+            box-shadow: var(--neu-inset-sm);
         }
 
         #home-button svg {
-            width: 20px;
-            height: 20px;
-            color: white;
+            width: 18px;
+            height: 18px;
         }
 
         #chat-messages {
             flex: 1;
-            padding: 20px;
+            padding: 18px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 14px;
         }
 
         #chat-messages::-webkit-scrollbar {
@@ -257,17 +202,12 @@
         }
 
         #chat-messages::-webkit-scrollbar-track {
-            background: rgba(71, 85, 105, 0.3);
-            border-radius: 10px;
+            background: transparent;
         }
 
         #chat-messages::-webkit-scrollbar-thumb {
-            background: rgba(52, 211, 153, 0.5);
+            background: var(--neu-dark);
             border-radius: 10px;
-        }
-
-        #chat-messages::-webkit-scrollbar-thumb:hover {
-            background: rgba(52, 211, 153, 0.7);
         }
 
         .message {
@@ -293,39 +233,42 @@
         }
 
         .message-content {
-            max-width: 75%;
+            max-width: 78%;
             padding: 12px 16px;
-            border-radius: 16px;
+            border-radius: 18px;
             font-size: 14px;
-            line-height: 1.5;
+            line-height: 1.55;
         }
 
         .message.bot .message-content {
-            background: rgba(71, 85, 105, 0.5);
-            color: #e2e8f0;
-            border-bottom-left-radius: 4px;
+            background: var(--neu-bg);
+            color: var(--neu-text);
+            box-shadow: var(--neu-raised-sm);
+            border-bottom-left-radius: 6px;
         }
 
         .message.user .message-content {
-            background: linear-gradient(135deg, #34d399 0%, #06b6d4 100%);
+            background: var(--neu-gradient);
             color: white;
-            border-bottom-right-radius: 4px;
+            box-shadow: 4px 4px 8px var(--neu-dark), -4px -4px 8px var(--neu-light);
+            border-bottom-right-radius: 6px;
         }
 
         .typing-indicator {
             display: flex;
-            gap: 4px;
-            padding: 12px 16px;
-            background: rgba(71, 85, 105, 0.5);
-            border-radius: 16px;
-            border-bottom-left-radius: 4px;
+            gap: 5px;
+            padding: 14px 16px;
+            background: var(--neu-bg);
+            box-shadow: var(--neu-raised-sm);
+            border-radius: 18px;
+            border-bottom-left-radius: 6px;
             width: fit-content;
         }
 
         .typing-dot {
             width: 8px;
             height: 8px;
-            background: #34d399;
+            background: var(--neu-accent);
             border-radius: 50%;
             animation: typing 1.4s infinite;
         }
@@ -344,64 +287,60 @@
             60%,
             100% {
                 transform: translateY(0);
-                opacity: 0.7;
+                opacity: 0.6;
             }
 
             30% {
-                transform: translateY(-10px);
+                transform: translateY(-6px);
                 opacity: 1;
             }
         }
 
         #chat-input-container {
-            padding: 16px;
-            background: rgba(15, 23, 42, 0.8);
-            border-top: 1px solid rgba(52, 211, 153, 0.2);
+            padding: 14px 16px 18px;
             display: flex;
-            gap: 8px;
+            gap: 10px;
+            align-items: center;
         }
 
         #chat-input {
             flex: 1;
-            padding: 12px 16px;
-            background: rgba(71, 85, 105, 0.3);
-            border: 1px solid rgba(52, 211, 153, 0.3);
+            padding: 12px 18px;
+            background: var(--neu-bg);
+            border: none;
             border-radius: 24px;
-            color: white;
+            color: var(--neu-heading);
             font-size: 14px;
             outline: none;
-            transition: all 0.3s ease;
+            box-shadow: var(--neu-inset-sm);
+            transition: box-shadow 0.2s ease;
         }
 
         #chat-input:focus {
-            border-color: #34d399;
-            background: rgba(71, 85, 105, 0.5);
+            box-shadow: var(--neu-inset);
         }
 
         #chat-input::placeholder {
-            color: rgba(226, 232, 240, 0.5);
+            color: #94a0b2;
         }
 
         #send-button {
-            width: 44px;
-            height: 44px;
-            background: linear-gradient(135deg, #34d399 0%, #06b6d4 100%);
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+            background: var(--neu-gradient);
             border: none;
             border-radius: 50%;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.3s ease;
-        }
-
-        #send-button:hover {
-            transform: scale(1.1);
-            box-shadow: 0 4px 12px rgba(52, 211, 153, 0.4);
+            box-shadow: var(--neu-raised-sm);
+            transition: box-shadow 0.2s ease;
         }
 
         #send-button:active {
-            transform: scale(0.95);
+            box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.2), inset -3px -3px 6px rgba(255, 255, 255, 0.15);
         }
 
         #send-button svg {
@@ -413,29 +352,34 @@
         .quick-replies {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 8px;
+            gap: 10px;
+            margin-top: 4px;
         }
 
         .quick-reply-btn {
             padding: 8px 14px;
-            background: rgba(52, 211, 153, 0.1);
-            border: 1px solid rgba(52, 211, 153, 0.3);
-            color: #34d399;
-            border-radius: 16px;
+            background: var(--neu-bg);
+            border: none;
+            color: var(--neu-accent-text);
+            font-weight: 600;
+            border-radius: 9999px;
             font-size: 13px;
             cursor: pointer;
-            transition: all 0.3s ease;
+            box-shadow: var(--neu-raised-sm);
+            transition: box-shadow 0.2s ease;
         }
 
-        .quick-reply-btn:hover {
-            background: rgba(52, 211, 153, 0.2);
-            border-color: #34d399;
+        .quick-reply-btn:active {
+            box-shadow: var(--neu-inset-sm);
         }
     </style>
 </head>
 
-<body class="bg-slate-500 text-slate-100 antialiased">
+<body class="neu-body">
+    <video autoplay muted loop playsinline id="background-video" aria-hidden="true">
+        <source src="webziobacround.webm" type="video/webm">
+    </video>
+
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TGKKNCJR" height="0" width="0"
             style="display:none;visibility:hidden"></iframe></noscript>
@@ -444,97 +388,92 @@
     <!-- Main Container -->
     <div class="container mx-auto px-4 py-8 max-w-7xl">
 
-        <video autoplay muted loop id="background-video">
-            <source src="webziobacround.webm" type="video/webm">
-            Your browser does not support the video tag.
-        </video>
-
         <!-- Header & Navigation -->
-        <header
-            class="flex flex-col md:flex-row justify-between items-center py-6 px-4 mb-12 rounded-xl bg-slate-300 shadow-lg bg-opacity-40 backdrop-blur-sm">
-            <div class="text-3xl font-bold text-emerald-400 tracking-wider mb-4 md:mb-0">
-                <img src="webzio logo.png" alt="Webzio Logo" class="w-150 h-12 inline-block mr-2">
-            </div>
+        <header class="neu flex flex-col md:flex-row justify-between items-center py-5 px-6 mb-14 rounded-3xl">
+            <a href="#home" class="mb-4 md:mb-0" aria-label="Webzio home">
+                <img src="webzio logo.png" alt="Webzio Logo" class="neu-logo h-12 w-auto inline-block">
+            </a>
             <nav>
-                <ul class="flex space-x-6 text-lg font-medium ">
-                    <li><a href="#home" class="text-white hover:text-emerald-400 transition-colors">Home</a></li>
-                    <li><a href="#services" class="text-white hover:text-emerald-400 transition-colors">Services</a>
-                    </li>
-                    <li><a href="price.html" class="text-white hover:text-emerald-400 transition-colors">Price</a></li>
-                    <li><a href="#contact" class="text-white hover:text-emerald-400 transition-colors">Contact</a></li>
+                <ul class="flex flex-wrap justify-center gap-2 md:gap-4 text-base md:text-lg">
+                    <li><a href="#home" class="neu-link">Home</a></li>
+                    <li><a href="#services" class="neu-link">Services</a></li>
+                    <li><a href="price.html" class="neu-link">Price</a></li>
+                    <li><a href="#contact" class="neu-link">Contact</a></li>
                 </ul>
             </nav>
         </header>
 
         <main>
             <!-- Hero Section -->
-            <section id="home"
-                class="text-center py-20 px-6 bg-slate-300 rounded-3xl shadow-xl mb-12 bg-opacity-40 backdrop-blur-sm">
-                <h1
-                    class="text-4xl md:text-6xl font-extrabold leading-tight text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400 mb-6 animate-fade-in-up drop-shadow-[0_0_15px_rgba(52,211,153,0.6)]">
-                    Transforming Your Ideas into Stunning Websites
+            <section id="home" class="neu-lg text-center py-20 px-6 rounded-[2.5rem] mb-16">
+                <span class="neu-inset-sm inline-block px-5 py-2 rounded-full text-sm font-semibold neu-accent mb-8">
+                    Web Design &middot; Hosting &middot; Support
+                </span>
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight neu-heading neu-emboss mb-6">
+                    Transforming Your Ideas into <span class="neu-gradient-text">Stunning Websites</span>
                 </h1>
-                <p class="text-xl md:text-2xl text-slate-300 max-w-3xl mx-auto mb-8">
+                <p class="text-lg md:text-2xl neu-muted max-w-3xl mx-auto mb-10">
                     We specialize in creating beautiful, fast, and responsive websites that captivate your audience and
                     grow your business.
                 </p>
-                <a href="#contact"
-                    class="inline-block bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg transform transition-transform duration-300 hover:scale-105">
-                    Get a Quote Today
-                </a>
+                <div class="flex flex-wrap justify-center gap-5">
+                    <a href="#contact" class="neu-btn neu-btn-primary py-4 px-9 rounded-full text-lg">
+                        Get a Quote Today
+                    </a>
+                    <a href="price.html" class="neu-btn py-4 px-9 rounded-full text-lg">
+                        View Pricing
+                    </a>
+                </div>
             </section>
 
             <!-- Services Section -->
             <section id="services" class="py-16">
-                <h2 class="text-4xl md:text-5xl font-bold text-center text-slate-100 mb-12">Our Services</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <h2 class="text-4xl md:text-5xl font-bold text-center neu-heading neu-emboss mb-14">Our Services</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
 
                     <!-- Web Designing Card -->
-                    <div
-                        class="bg-slate-300 p-8 rounded-xl shadow-lg border-2 border-slate-300 hover:border-emerald-400 hover:shadow-[0_0_30px_rgba(52,211,153,0.6)] transition-all duration-300 bg-opacity-40 backdrop-blur-sm">
-                        <div class="text-5xl text-emerald-400 mb-4">
+                    <div class="neu-card p-8 rounded-3xl">
+                        <div class="neu-icon mb-6">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                                stroke="currentColor" class="w-12 h-12">
+                                stroke="currentColor" class="w-9 h-9">
                                 <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M12 18.75c-2.485 0-4.5-2.015-4.5-4.5s2.015-4.5 4.5-4.5 4.5 2.015 4.5 4.5-2.015 4.5-4.5 4.5ZM2.25 10.5h19.5M4.5 7.5c-2.485 0-4.5 2.015-4.5 4.5s2.015 4.5 4.5 4.5h15c2.485 0 4.5-2.015 4.5-4.5s-2.015-4.5-4.5-4.5H4.5Z" />
+                                    d="M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 1-2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-.399-.078-.78-.22-1.128Zm0 0a15.998 15.998 0 0 0 3.388-1.62m-5.043-.025a15.994 15.994 0 0 1 1.622-3.395m3.42 3.42a15.995 15.995 0 0 0 4.764-4.648l3.876-5.814a1.151 1.151 0 0 0-1.597-1.597L14.146 6.32a15.996 15.996 0 0 0-4.649 4.763m3.42 3.42a6.776 6.776 0 0 0-3.42-3.42" />
                             </svg>
                         </div>
-                        <h3 class="text-2xl font-semibold mb-3 text-white">Web Designing</h3>
-                        <p class="text-slate-300">
+                        <h3 class="text-2xl font-semibold mb-3 neu-heading">Web Designing</h3>
+                        <p class="neu-muted leading-relaxed">
                             We create custom, visually appealing, and user-friendly websites tailored to your brand
                             identity.
                         </p>
                     </div>
 
                     <!-- Web Hosting Card -->
-                    <div
-                        class="bg-slate-300 p-8 rounded-xl shadow-lg border-2 border-slate-300 hover:border-emerald-400 hover:shadow-[0_0_30px_rgba(52,211,153,0.6)] transition-all duration-300 bg-opacity-40 backdrop-blur-sm">
-                        <div class="text-5xl text-emerald-400 mb-4">
+                    <div class="neu-card p-8 rounded-3xl">
+                        <div class="neu-icon mb-6">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                                stroke="currentColor" class="w-12 h-12">
+                                stroke="currentColor" class="w-9 h-9">
                                 <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M3.75 12h16.5m-16.5 3h16.5m-16.5 3h16.5M3 6h18c.552 0 1 .448 1 1v10c0 .552-.448 1-1 1H3c-.552 0-1-.448-1-1V7c0-.552.448-1 1-1Z" />
+                                    d="M21.75 17.25v-.228a4.5 4.5 0 0 0-.12-1.03l-2.268-9.64a3.375 3.375 0 0 0-3.285-2.602H7.923a3.375 3.375 0 0 0-3.285 2.602l-2.268 9.64a4.5 4.5 0 0 0-.12 1.03v.228m19.5 0a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3m19.5 0a3 3 0 0 0-3-3H5.25a3 3 0 0 0-3 3m16.5 0h.008v.008h-.008v-.008Zm-3 0h.008v.008h-.008v-.008Z" />
                             </svg>
                         </div>
-                        <h3 class="text-2xl font-semibold mb-3 text-white">Web Hosting</h3>
-                        <p class="text-slate-300">
+                        <h3 class="text-2xl font-semibold mb-3 neu-heading">Web Hosting</h3>
+                        <p class="neu-muted leading-relaxed">
                             Get reliable and secure web hosting to ensure your website is always fast, stable, and
                             online.
                         </p>
                     </div>
 
                     <!-- After-Services Card -->
-                    <div
-                        class="bg-slate-300 p-8 rounded-xl shadow-lg border-2 border-slate-300 hover:border-emerald-400 hover:shadow-[0_0_30px_rgba(52,211,153,0.6)] transition-all duration-300 bg-opacity-40 backdrop-blur-sm">
-                        <div class="text-5xl text-emerald-400 mb-4">
+                    <div class="neu-card p-8 rounded-3xl">
+                        <div class="neu-icon mb-6">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                                stroke="currentColor" class="w-12 h-12">
+                                stroke="currentColor" class="w-9 h-9">
                                 <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M16.023 9.348h4.992v-.001M2.985 19.349h4.992m0 0a3 3 0 110-6m0 6l-3-3m3 3L8.583 17.5M16.023 9.348l4.992-4.992m0 0a3 3 0 11-4.992-4.992m4.992 4.992L16.023 9.348m-1.5 8.652-2.25-2.25m0 0L19.5 7.5" />
+                                    d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 0 0 4.486-6.336l-3.276 3.277a3.004 3.004 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437 1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008Z" />
                             </svg>
                         </div>
-                        <h3 class="text-2xl font-semibold mb-3 text-white">After-Services & Updates</h3>
-                        <p class="text-slate-300">
+                        <h3 class="text-2xl font-semibold mb-3 neu-heading">After-Services &amp; Updates</h3>
+                        <p class="neu-muted leading-relaxed">
                             We provide dedicated support and regular updates to keep your website fresh, secure, and
                             performing optimally.
                         </p>
@@ -544,106 +483,110 @@
 
             <!-- Contact Section -->
             <section id="contact" class="py-16">
-                <h2 class="text-4xl md:text-5xl font-bold text-center text-slate-100 mb-12">Contact Us</h2>
-                <div
-                    class="bg-slate-300 p-8 md:p-12 rounded-xl shadow-lg max-w-3xl mx-auto bg-opacity-50 backdrop-blur-sm">
-                    <p class="text-lg text-center text-slate-300 mb-8">
-                        Ready to start your project? We'd love to hear from you.
-                    </p>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <h2 class="text-4xl md:text-5xl font-bold text-center neu-heading neu-emboss mb-6">Contact Us</h2>
+                <p class="text-lg text-center neu-muted mb-12">
+                    Ready to start your project? We'd love to hear from you.
+                </p>
+                <div class="neu-lg p-8 md:p-12 rounded-[2.5rem] max-w-5xl mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
                         <!-- Contact Details -->
                         <div>
-                            <h3 class="text-2xl font-semibold text-emerald-400 mb-4">Get in Touch</h3>
-                            <div class="space-y-4 text-lg text-white">
-                                <p><strong>Name:</strong> Jaffer Sadiq</p>
-                                <p><strong>Address:</strong> 2/12 A, Gandhi Nagar, Kuniamuthur, Coimbatore - 641008</p>
-                                <p><strong>Phone:</strong> <a href="tel:9994736006"
-                                        class="text-emerald-400 hover:underline">9994736006</a></p>
-                                <p><strong>Email:</strong> <a href="mailto:contact@webzio.in"
-                                        class="text-emerald-400 hover:underline">contact@webzio.in</a></p>
-                            </div>
+                            <h3 class="text-2xl font-semibold neu-heading mb-6">Get in Touch</h3>
+                            <ul class="space-y-5 text-base">
+                                <li class="flex items-start gap-4">
+                                    <span class="neu-sm w-11 h-11 rounded-2xl flex-shrink-0 flex items-center justify-center neu-accent">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" /></svg>
+                                    </span>
+                                    <div><p class="text-sm neu-muted">Name</p><p class="font-semibold neu-heading">Jaffer Sadiq</p></div>
+                                </li>
+                                <li class="flex items-start gap-4">
+                                    <span class="neu-sm w-11 h-11 rounded-2xl flex-shrink-0 flex items-center justify-center neu-accent">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg>
+                                    </span>
+                                    <div><p class="text-sm neu-muted">Address</p><p class="font-semibold neu-heading">2/12 A, Gandhi Nagar, Kuniamuthur, Coimbatore - 641008</p></div>
+                                </li>
+                                <li class="flex items-start gap-4">
+                                    <span class="neu-sm w-11 h-11 rounded-2xl flex-shrink-0 flex items-center justify-center neu-accent">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" /></svg>
+                                    </span>
+                                    <div><p class="text-sm neu-muted">Phone</p><a href="tel:9994736006" class="font-semibold neu-accent hover:underline">9994736006</a></div>
+                                </li>
+                                <li class="flex items-start gap-4">
+                                    <span class="neu-sm w-11 h-11 rounded-2xl flex-shrink-0 flex items-center justify-center neu-accent">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" /></svg>
+                                    </span>
+                                    <div><p class="text-sm neu-muted">Email</p><a href="mailto:contact@webzio.in" class="font-semibold neu-accent hover:underline">contact@webzio.in</a></div>
+                                </li>
+                            </ul>
                         </div>
 
                         <!-- Contact Form -->
                         <div>
-                            <h3 class="text-2xl font-semibold text-emerald-400 mb-4">Send a Message</h3>
-                            <form action="https://formspree.io/f/xovnqlpp" method="POST" class="space-y-4">
+                            <h3 class="text-2xl font-semibold neu-heading mb-6">Send a Message</h3>
+                            <form action="https://formspree.io/f/xovnqlpp" method="POST" class="space-y-5">
                                 <!-- Honeypot: hidden from humans, bots fill it in -->
                                 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"
                                     style="position:absolute;left:-9999px;height:0;width:0;opacity:0" aria-hidden="true">
                                 <div>
-                                    <label for="name" class="block text-slate-300 mb-1">Your Name</label>
-                                    <input type="text" id="name" name="name" maxlength="80"
-                                        class="w-full p-3 rounded-md bg-slate-700 border border-slate-600 focus:outline-none focus:border-emerald-400 transition-colors">
+                                    <label for="name" class="block text-sm font-medium neu-muted mb-2 ml-1">Your Name</label>
+                                    <input type="text" id="name" name="name" maxlength="80" class="neu-input">
                                 </div>
                                 <div>
-                                    <label for="email" class="block text-slate-300 mb-1">Your Email</label>
+                                    <label for="email" class="block text-sm font-medium neu-muted mb-2 ml-1">Your Email</label>
                                     <input type="email" id="email" name="email" required maxlength="100"
                                         pattern="[a-zA-Z0-9._%+-]+@(gmail\.com|outlook\.com|hotmail\.com|zohomail\.in|hotmail\.in|hotmail\.co\.in|jaffersadiq\.com)"
                                         title="Only emails from @gmail.com, @outlook.com, @hotmail.com, @zohomail.in, @hotmail.in, @hotmail.co.in, or @jaffersadiq.com are allowed"
-                                        class="w-full p-3 rounded-md bg-slate-700 border border-slate-600 focus:outline-none focus:border-emerald-400 transition-colors">
+                                        class="neu-input">
                                 </div>
                                 <div>
-                                    <label for="phone" class="block text-slate-300 mb-1">Mobile Number</label>
+                                    <label for="phone" class="block text-sm font-medium neu-muted mb-2 ml-1">Mobile Number</label>
                                     <input type="tel" id="phone" name="phone" maxlength="15" pattern="[0-9+\- ]{7,15}" title="Enter a valid phone number"
-                                        class="w-full p-3 rounded-md bg-slate-700 border border-slate-600 focus:outline-none focus:border-emerald-400 transition-colors">
+                                        class="neu-input">
                                 </div>
                                 <div>
-                                    <label for="message" class="block text-slate-300 mb-1">Your Message</label>
-                                    <textarea id="message" name="message" rows="4" maxlength="2000"
-                                        class="w-full p-3 rounded-md bg-slate-700 border border-slate-600 focus:outline-none focus:border-emerald-400 transition-colors"></textarea>
+                                    <label for="message" class="block text-sm font-medium neu-muted mb-2 ml-1">Your Message</label>
+                                    <textarea id="message" name="message" rows="4" maxlength="2000" class="neu-input resize-none"></textarea>
                                 </div>
                                 <!-- CAPTCHA widget goes here (Turnstile / hCaptcha / reCAPTCHA) -->
-                                <button type="submit"
-                                    class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 rounded-md shadow-lg transform transition-transform duration-300 hover:scale-105">
+                                <button type="submit" class="neu-btn neu-btn-primary w-full py-4 rounded-2xl text-lg">
                                     Send Message
                                 </button>
                             </form>
                         </div>
                     </div>
                 </div>
-                <div
-                    class="mt-8 text-center bg-slate-300 p-8 rounded-xl shadow-lg max-w-2xl mx-auto bg-opacity-40 backdrop-blur-sm">
-                    <h3 class="text-2xl font-semibold text-emerald-400 mb-4">Chat on WhatsApp</h3>
-                    <p class="text-lg text-slate-300 mb-6">
+
+                <!-- WhatsApp -->
+                <div class="neu mt-14 text-center p-10 rounded-[2rem] max-w-2xl mx-auto">
+                    <h3 class="text-2xl font-semibold neu-heading mb-3">Chat on WhatsApp</h3>
+                    <p class="text-base neu-muted mb-8">
                         Prefer to chat directly? Click the button below to start a conversation with us on WhatsApp.
                     </p>
                     <a href="https://wa.me/919994736006?text=Hello%20Webzio,%20I'd%20like%20to%20know%20more%20about%20your%20services."
                         target="_blank" rel="noopener noreferrer"
-                        class="inline-flex items-center space-x-2 bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg transform transition-transform duration-300 hover:scale-105">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path
-                                d="M21 11.5a1.5 1.5 0 0 0-1.5-1.5H16a1.5 1.5 0 0 0-1.5 1.5v4.5a1.5 1.5 0 0 0 1.5 1.5h3.5A1.5 1.5 0 0 0 21 16z">
-                            </path>
-                            <path
-                                d="M11 15a1.5 1.5 0 0 0-1.5-1.5H7a1.5 1.5 0 0 0-1.5 1.5v4.5a1.5 1.5 0 0 0 1.5 1.5h3.5a1.5 1.5 0 0 0 1.5-1.5z">
-                            </path>
-                            <path
-                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.5 13a1.5 1.5 0 0 1-1.5 1.5h-2a1.5 1.5 0 0 1-1.5-1.5V11a1.5 1.5 0 0 1 1.5-1.5h2a1.5 1.5 0 0 1 1.5 1.5v4zM16 8h-4">
-                            </path>
+                        class="neu-btn py-4 px-8 rounded-full text-lg" style="color:#4ade80">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35ZM12.04 21.5h-.01a9.45 9.45 0 0 1-4.81-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.46 9.48-9.46 2.53 0 4.9.99 6.69 2.78a9.4 9.4 0 0 1 2.77 6.69c0 5.22-4.25 9.46-9.47 9.46Zm8.05-17.52A11.32 11.32 0 0 0 12.04.65C5.77.65.66 5.75.66 12.02c0 2 .52 3.96 1.52 5.69L.57 23.6l6.03-1.58a11.36 11.36 0 0 0 5.43 1.38h.01c6.27 0 11.38-5.1 11.38-11.37 0-3.04-1.18-5.9-3.33-8.04Z"/>
                         </svg>
                         <span>Chat on WhatsApp</span>
                     </a>
                 </div>
             </section>
         </main>
-        <footer
-            class="text-center py-6 mt-12 border-t border-slate-700 text-slate-400 flex flex-col items-center gap-4">
-            <a href="terms.html" id="terms-button">
+
+        <footer class="text-center py-10 mt-12 flex flex-col items-center gap-6">
+            <div class="neu-divider w-full max-w-3xl mb-4"></div>
+            <a href="terms.html" class="neu-btn py-3 px-6 rounded-full">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                    stroke="currentColor">
+                    stroke="currentColor" class="w-5 h-5">
                     <path stroke-linecap="round" stroke-linejoin="round"
                         d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
                 </svg>
-                Terms & Conditions
+                Terms &amp; Conditions
             </a>
-            <div>
-                &copy; Webzio. All rights reserved.<br>&#10084; designed by <a href="https://jaffersadiq.com/" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; font-weight: 600; text-decoration: underline;">jaffer sadiq</a>
+            <div class="neu-muted text-sm leading-relaxed">
+                &copy; Webzio. All rights reserved.<br>&#10084; designed by <a href="https://jaffersadiq.com/" target="_blank" rel="noopener noreferrer" class="neu-accent font-semibold underline">jaffer sadiq</a>
             </div>
-            <!-- Terms and Conditions Button -->
-
         </footer>
     </div>
 
@@ -895,7 +838,7 @@
                 emailInput.style.borderColor = '#ef4444';
                 const errorMsg = document.createElement('div');
                 errorMsg.id = 'email-error';
-                errorMsg.className = 'text-red-400 text-sm mt-1';
+                errorMsg.className = 'text-red-400 text-sm mt-2 ml-1';
                 errorMsg.textContent = 'Enter valid mail id';
                 
                 const existing = document.getElementById('email-error');
