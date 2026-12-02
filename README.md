@@ -26,6 +26,62 @@ Webzio is a full-service web solutions provider specializing in creating stunnin
 - SSL/TLS security protocols
 - Responsive design frameworks
 - Modern hosting infrastructure
+  
+🌿 Git History
+```mermaid
+gitGraph
+    commit id: "a96fa1b" tag: "v0 · webzio creation"
+    branch github-web
+    checkout github-web
+    commit id: "0071cde · README"
+    commit id: "44b2033 · Pages workflow"
+    checkout main
+    commit id: "97131ad · first step"
+    merge github-web id: "c7b3d27 · merge"
+    commit id: "mobile no + WhatsApp"
+    commit id: "logo + footer"
+    commit id: "jpeg → webp"
+    commit id: "video background"
+    commit id: "mail update"
+    commit id: "3f61893 · Google Analytics"
+    branch readme-edits
+    checkout readme-edits
+    commit id: "720ac61 · README"
+    commit id: "c2cf870 · README"
+    checkout main
+    commit id: "1eab855 · bug 2 fixed"
+    merge readme-edits id: "ac629d2 · merge"
+    commit id: "bug 3 + effects"
+    commit id: "0db4efe · chatbot UI"
+    commit id: "e8c95df · price & terms pages"
+    commit id: "0cc36df · email validation"
+    commit id: "7164d09 · CSP security"
+    commit id: "d93320f · webzio.in email"
+    commit id: "a27bb97 · neumorphism"
+    commit id: "012f4ca" tag: "latest"
+```
+🚀 Deployment Flow
+```mermaid
+flowchart LR
+    Dev["💻 Local edits"] -->|git push| Main["main branch"]
+    Main -->|on push| GA["⚙️ GitHub Actions<br/>static.yml"]
+    GA --> Pages["🌐 GitHub Pages"]
+    Pages --> User["👤 Visitor"]
+```
+🗂️ Site Structure
+```mermaid
+flowchart TD
+    Index["index.html<br/>Home · Chatbot · Contact"] --> Price["price.html<br/>Pricing plans"]
+    Index --> Terms["terms.html<br/>Terms & conditions"]
+    Price --> Index
+    Terms --> Index
+    Terms -.-> CSS["neumorphism.css"]
+
+    Index --> Form["📨 Formspree<br/>contact form"]
+    Index --> WA["💬 WhatsApp"]
+    Index & Price & Terms --> TW["🎨 Tailwind CDN"]
+    Index & Price & Terms --> GTag["📊 Google Analytics"]
+```
 
 ## Features
 
