@@ -77,7 +77,7 @@ flowchart TD
     Terms --> Index
     Terms -.-> CSS["neumorphism.css"]
 
-    Index --> Form["📨 Formspree<br/>contact form"]
+    Index --> Form["📨 Netlify Forms<br/>contact form"]
     Index --> WA["💬 WhatsApp"]
     Index & Price & Terms --> TW["🎨 Tailwind CDN"]
     Index & Price & Terms --> GTag["📊 Google Analytics"]

@@ -211,14 +211,41 @@ function validateEmail(email) {
     }
 }
 
-// Form submission validation
-const form = document.querySelector('form[action="https://formspree.io/f/xovnqlpp"]');
+// Form submission: validate, then send to Netlify Forms in the background
+const form = document.getElementById('contact-form');
 if (form) {
-    form.addEventListener('submit', function(e) {
+    const statusEl = document.getElementById('form-status');
+    const submitBtn = form.querySelector('button[type="submit"]');
+
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
         const email = emailInput.value.trim();
         if (!email || !validateEmail(email)) {
-            e.preventDefault();
             alert('Enter valid mail id');
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+        statusEl.textContent = '';
+
+        try {
+            const res = await fetch('/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams(new FormData(form)).toString()
+            });
+            if (!res.ok) throw new Error('Status ' + res.status);
+            form.reset();
+            statusEl.style.color = '#16a34a';
+            statusEl.textContent = 'Thank you! Your message has been sent.';
+        } catch (err) {
+            statusEl.style.color = '#dc2626';
+            statusEl.textContent = 'Sorry, something went wrong. Please try again or contact us on WhatsApp.';
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send Message';
         }
     });
 }
