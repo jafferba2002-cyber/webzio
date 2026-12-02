@@ -9,32 +9,13 @@
     <title>Terms and Conditions - Webzio</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="neumorphism.css">
-    <style>
-        .section-num {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            width: 2.75rem;
-            height: 2.75rem;
-            border-radius: 9999px;
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            font-weight: 700;
-            font-size: 0.9rem;
-            background: var(--neu-bg);
-            box-shadow: var(--neu-raised-sm);
-        }
-
-        .terms-row+.terms-row {
-            margin-top: 1rem;
-        }
-    </style>
+    <link rel="stylesheet" href="css/neumorphism.css">
+    <link rel="stylesheet" href="css/terms.css">
 </head>
 
 <body class="neu-body min-h-screen py-10 px-4">
     <video autoplay muted loop playsinline id="background-video" aria-hidden="true">
-        <source src="webziobacround.webm" type="video/webm">
+        <source src="webziobacground1.webm" type="video/webm">
     </video>
 
 
@@ -225,10 +206,7 @@
 
     </div>
 
-    <script>
-        const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
-        document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-US', dateOptions);
-    </script>
+    <script src="js/terms.js"></script>
 </body>
 
 </html>

@@ -5,8 +5,8 @@
 :root {
     /* Surfaces are 85% opaque so the background video shows through;
        depth comes from the light/dark shadow pair. */
-    --neu-bg: rgba(15, 23, 42, 0.85);
-    --neu-page: #0f172a;
+    --neu-bg: rgba(10, 10, 10, 0.85);
+    --neu-page: #000000;
     --neu-light: rgba(255, 255, 255, 0.14);
     --neu-dark: rgba(0, 0, 0, 0.5);
     --neu-text: #dbe4ee;
@@ -51,7 +51,7 @@ body.neu-body::after {
     content: '';
     position: fixed;
     inset: 0;
-    background-color: rgba(15, 23, 42, 0.6);
+    background-color: rgba(0, 0, 0, 0.45);
     z-index: -1;
     pointer-events: none;
 }

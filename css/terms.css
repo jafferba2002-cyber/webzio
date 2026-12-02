@@ -1,0 +1,18 @@
+.section-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 700;
+    font-size: 0.9rem;
+    background: var(--neu-bg);
+    box-shadow: var(--neu-raised-sm);
+}
+
+.terms-row+.terms-row {
+    margin-top: 1rem;
+}
